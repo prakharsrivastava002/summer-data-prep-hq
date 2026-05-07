@@ -5,6 +5,7 @@ A lightweight static prep dashboard for data analyst and data science recruiting
 ## What It Does
 
 - Daily prep checklist
+- Weekly and monthly metrics dashboard
 - Weekly SQL, Python/ML, cases, and outreach goals
 - Curated resource library
 - 12-week summer roadmap

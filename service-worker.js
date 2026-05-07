@@ -1,4 +1,4 @@
-const CACHE_NAME = "summer-data-prep-hq-v1";
+const CACHE_NAME = "summer-data-prep-hq-v2";
 const FILES = [
   "./",
   "./index.html",

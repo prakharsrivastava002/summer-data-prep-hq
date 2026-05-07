@@ -295,6 +295,7 @@ textarea {
 }
 
 .count-grid,
+.count-summary-grid,
 .goal-grid,
 .resource-grid,
 .roadmap-grid,
@@ -304,6 +305,10 @@ textarea {
 }
 
 .count-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.count-summary-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -330,6 +335,56 @@ textarea {
   height: 100%;
   width: 0;
   background: var(--teal);
+}
+
+.dashboard-lower {
+  margin-top: 14px;
+}
+
+.category-list,
+.recent-notes {
+  display: grid;
+  gap: 10px;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(120px, 0.9fr);
+  gap: 12px;
+  align-items: center;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: #fbfcfc;
+}
+
+.category-row strong,
+.category-row span {
+  display: block;
+}
+
+.category-row span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.note-card {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: #fbfcfc;
+}
+
+.note-card strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--teal-dark);
+}
+
+.note-card p,
+.empty-state {
+  margin-bottom: 0;
+  color: #34434a;
+  line-height: 1.45;
 }
 
 .resource-note {
@@ -508,6 +563,11 @@ code {
   }
 
   .count-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .count-summary-grid,
+  .category-row {
     grid-template-columns: 1fr;
   }
 }

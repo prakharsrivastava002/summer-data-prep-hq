@@ -264,6 +264,7 @@ const marketChecks = [
 
 const defaultState = {
   activeDate: todayISO(),
+  dashboardMonth: todayISO().slice(0, 7),
   logs: {},
   resources: {},
   market: {}
@@ -312,12 +313,68 @@ function getWeekStart(dateString) {
   return start;
 }
 
+function getMonthRange(monthString) {
+  const start = new Date(`${monthString}-01T12:00:00`);
+  const end = new Date(start);
+  end.setMonth(start.getMonth() + 1);
+  return { start, end };
+}
+
+function addDays(date, days) {
+  const next = new Date(date);
+  next.setDate(next.getDate() + days);
+  return next;
+}
+
+function daysInRange(start, end) {
+  return Math.round((end - start) / 86400000);
+}
+
 function isSameWeek(dateString, activeDate) {
   const start = getWeekStart(activeDate);
   const end = new Date(start);
   end.setDate(start.getDate() + 7);
   const date = new Date(`${dateString}T12:00:00`);
   return date >= start && date < end;
+}
+
+function entriesInRange(start, end) {
+  return Object.entries(state.logs)
+    .filter(([date]) => {
+      const itemDate = new Date(`${date}T12:00:00`);
+      return itemDate >= start && itemDate < end;
+    })
+    .sort(([dateA], [dateB]) => dateA.localeCompare(dateB));
+}
+
+function countValues(logs) {
+  return logs.reduce(
+    (totals, log) => {
+      totals.sql += Number(log.counts.sql || 0);
+      totals.python += Number(log.counts.python || 0);
+      totals.cases += Number(log.counts.cases || 0);
+      totals.outreach += Number(log.counts.outreach || 0);
+      return totals;
+    },
+    { sql: 0, python: 0, cases: 0, outreach: 0 }
+  );
+}
+
+function hasActivity(log) {
+  const countTotal = Object.values(log.counts || {}).reduce((sum, value) => sum + Number(value || 0), 0);
+  return completedChecks(log) > 0 || countTotal > 0 || Boolean((log.notes || "").trim());
+}
+
+function periodStats(entries, dayCount) {
+  const logs = entries.map(([, log]) => log);
+  const checksDone = logs.reduce((sum, log) => sum + completedChecks(log), 0);
+  const possibleChecks = dayCount * checklist.length;
+  return {
+    activeDays: logs.filter(hasActivity).length,
+    checksDone,
+    checkPercent: possibleChecks ? Math.round((checksDone / possibleChecks) * 100) : 0,
+    counts: countValues(logs)
+  };
 }
 
 function completedChecks(log) {
@@ -346,6 +403,93 @@ function renderTabs() {
       document.getElementById(button.dataset.section).classList.add("active");
     });
   });
+}
+
+function renderDashboard() {
+  const monthInput = document.getElementById("dashboard-month");
+  const monthValue = state.dashboardMonth || state.activeDate.slice(0, 7);
+  monthInput.value = monthValue;
+
+  const weekStart = getWeekStart(state.activeDate);
+  const weekEnd = addDays(weekStart, 7);
+  const weekEntries = entriesInRange(weekStart, weekEnd);
+  const weekStats = periodStats(weekEntries, 7);
+
+  const monthRange = getMonthRange(monthValue);
+  const monthEntries = entriesInRange(monthRange.start, monthRange.end);
+  const monthStats = periodStats(monthEntries, daysInRange(monthRange.start, monthRange.end));
+
+  document.getElementById("dash-week-completion").textContent = `${weekStats.checkPercent}%`;
+  document.getElementById("dash-week-note").textContent = `${weekStats.checksDone} checks this week`;
+  document.getElementById("dash-week-active").textContent = weekStats.activeDays;
+  document.getElementById("dash-month-completion").textContent = `${monthStats.checkPercent}%`;
+  document.getElementById("dash-month-note").textContent = `${monthStats.checksDone} checks this month`;
+  document.getElementById("dash-month-active").textContent = monthStats.activeDays;
+
+  renderCountSummary("weekly-count-cards", weekStats.counts, "Weekly");
+  renderCountSummary("monthly-count-cards", monthStats.counts, "Monthly");
+  renderCategoryDashboard(monthEntries, daysInRange(monthRange.start, monthRange.end));
+  renderRecentNotes();
+}
+
+function renderCountSummary(elementId, counts, label) {
+  const cards = [
+    ["SQL", counts.sql, label === "Weekly" ? goals[0].target : goals[0].target * 4],
+    ["Python/ML", counts.python, label === "Weekly" ? goals[1].target : goals[1].target * 4],
+    ["Cases/stats", counts.cases, label === "Weekly" ? goals[2].target : goals[2].target * 4],
+    ["Outreach", counts.outreach, label === "Weekly" ? goals[3].target : goals[3].target * 4]
+  ];
+
+  document.getElementById(elementId).innerHTML = cards
+    .map(([name, value, target]) => {
+      const pct = Math.min(100, Math.round((value / target) * 100));
+      return `
+        <div class="goal-card">
+          <strong>${name}</strong>
+          <span>${value} / ${target}</span>
+          <div class="bar"><span style="width:${pct}%"></span></div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderCategoryDashboard(monthEntries, monthDays) {
+  const container = document.getElementById("category-dashboard");
+  const rows = checklist.map((item) => {
+    const daysDone = monthEntries.filter(([, log]) => log.checks[item.id]).length;
+    const pct = monthDays ? Math.round((daysDone / monthDays) * 100) : 0;
+    return `
+      <div class="category-row">
+        <div>
+          <strong>${item.title}</strong>
+          <span>${daysDone} days this month</span>
+        </div>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+      </div>
+    `;
+  });
+  container.innerHTML = rows.join("");
+}
+
+function renderRecentNotes() {
+  const notes = Object.entries(state.logs)
+    .filter(([, log]) => (log.notes || "").trim())
+    .sort(([dateA], [dateB]) => dateB.localeCompare(dateA))
+    .slice(0, 5);
+
+  document.getElementById("recent-notes").innerHTML = notes.length
+    ? notes
+        .map(
+          ([date, log]) => `
+            <article class="note-card">
+              <strong>${date}</strong>
+              <p>${escapeHTML(log.notes)}</p>
+            </article>
+          `
+        )
+        .join("")
+    : '<p class="empty-state">No notes yet. Add a quick reflection in the Today tab.</p>';
 }
 
 function renderToday() {
@@ -473,6 +617,7 @@ function renderData() {
 }
 
 function renderAll() {
+  renderDashboard();
   renderToday();
   renderResources();
   renderRoadmap();
@@ -485,6 +630,7 @@ function updateCount(id, value) {
   log.counts[id] = Math.max(0, Number(value || 0));
   saveState();
   renderToday();
+  renderDashboard();
 }
 
 function downloadJSON() {
@@ -502,8 +648,15 @@ function downloadJSON() {
 function bindEvents() {
   document.getElementById("active-date").addEventListener("change", (event) => {
     state.activeDate = event.target.value || todayISO();
+    state.dashboardMonth = state.activeDate.slice(0, 7);
     saveState();
-    renderToday();
+    renderAll();
+  });
+
+  document.getElementById("dashboard-month").addEventListener("change", (event) => {
+    state.dashboardMonth = event.target.value || todayISO().slice(0, 7);
+    saveState();
+    renderDashboard();
   });
 
   document.getElementById("daily-checklist").addEventListener("change", (event) => {
@@ -511,7 +664,7 @@ function bindEvents() {
     if (!id) return;
     getLog().checks[id] = event.target.checked;
     saveState();
-    renderToday();
+    renderAll();
   });
 
   document.getElementById("count-sql").addEventListener("input", (event) => updateCount("sql", event.target.value));
@@ -522,6 +675,7 @@ function bindEvents() {
   document.getElementById("day-notes").addEventListener("input", (event) => {
     getLog().notes = event.target.value;
     saveState();
+    renderDashboard();
   });
 
   document.getElementById("resource-filter").addEventListener("change", renderResources);
@@ -558,3 +712,12 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 renderTabs();
 bindEvents();
 renderAll();
+
+function escapeHTML(value) {
+  return String(value || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}

@@ -26,14 +26,73 @@
 
     <main class="layout">
       <nav class="tabs" aria-label="Prep sections">
-        <button class="tab active" data-section="today">Today</button>
+        <button class="tab active" data-section="dashboard">Dashboard</button>
+        <button class="tab" data-section="today">Today</button>
         <button class="tab" data-section="resources">Resources</button>
         <button class="tab" data-section="roadmap">Roadmap</button>
         <button class="tab" data-section="market">Market Scan</button>
         <button class="tab" data-section="data">Backup</button>
       </nav>
 
-      <section id="today" class="section active">
+      <section id="dashboard" class="section active">
+        <div class="section-head">
+          <div>
+            <h2>Weekly And Monthly Dashboard</h2>
+            <p>See whether the daily work is turning into steady weekly and monthly momentum.</p>
+          </div>
+          <label class="date-picker">
+            Dashboard month
+            <input id="dashboard-month" type="month">
+          </label>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric">
+            <span>Week completion</span>
+            <strong id="dash-week-completion">0%</strong>
+            <small id="dash-week-note">0 checks this week</small>
+          </article>
+          <article class="metric">
+            <span>Week active days</span>
+            <strong id="dash-week-active">0</strong>
+            <small>days with tracked work</small>
+          </article>
+          <article class="metric">
+            <span>Month completion</span>
+            <strong id="dash-month-completion">0%</strong>
+            <small id="dash-month-note">0 checks this month</small>
+          </article>
+          <article class="metric">
+            <span>Month active days</span>
+            <strong id="dash-month-active">0</strong>
+            <small>days with tracked work</small>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <article class="panel-card">
+            <h3>This Week Counts</h3>
+            <div id="weekly-count-cards" class="count-summary-grid"></div>
+          </article>
+          <article class="panel-card">
+            <h3>Selected Month Counts</h3>
+            <div id="monthly-count-cards" class="count-summary-grid"></div>
+          </article>
+        </div>
+
+        <div class="two-col dashboard-lower">
+          <article class="panel-card">
+            <h3>Monthly Habit Coverage</h3>
+            <div id="category-dashboard" class="category-list"></div>
+          </article>
+          <article class="panel-card">
+            <h3>Recent Notes</h3>
+            <div id="recent-notes" class="recent-notes"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="today" class="section">
         <div class="section-head">
           <div>
             <h2>Daily Prep Tracker</h2>
