@@ -1,0 +1,17 @@
+{
+  "name": "Summer Data Prep HQ",
+  "short_name": "Prep HQ",
+  "description": "Daily prep tracker for data analyst and data science recruiting.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f1e9",
+  "theme_color": "#0f5f66",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

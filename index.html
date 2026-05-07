@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f5f66">
+    <title>Summer Data Prep HQ</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">DA > DS > MLE > DE</p>
+        <h1>Summer Data Prep HQ</h1>
+        <p class="subhead">A simple daily operating system for SQL, Python, ML, stats, cases, portfolio work, and job-market scanning.</p>
+      </div>
+      <div class="hero-card">
+        <strong>Graduate Data Candidate</strong>
+        <span>Business Analytics and Data Science preparation</span>
+        <span>Graduation planning window: December 2026</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <nav class="tabs" aria-label="Prep sections">
+        <button class="tab active" data-section="today">Today</button>
+        <button class="tab" data-section="resources">Resources</button>
+        <button class="tab" data-section="roadmap">Roadmap</button>
+        <button class="tab" data-section="market">Market Scan</button>
+        <button class="tab" data-section="data">Backup</button>
+      </nav>
+
+      <section id="today" class="section active">
+        <div class="section-head">
+          <div>
+            <h2>Daily Prep Tracker</h2>
+            <p>Pick the day, check off the reps, and keep notes on what actually moved you forward.</p>
+          </div>
+          <label class="date-picker">
+            Prep date
+            <input id="active-date" type="date">
+          </label>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric">
+            <span>Today complete</span>
+            <strong id="today-score">0%</strong>
+            <small id="today-score-note">0 of 0 checks</small>
+          </article>
+          <article class="metric">
+            <span>Current streak</span>
+            <strong id="streak-count">0</strong>
+            <small>days with at least 4 checks</small>
+          </article>
+          <article class="metric">
+            <span>This week</span>
+            <strong id="week-score">0%</strong>
+            <small id="week-score-note">0 completed checks</small>
+          </article>
+          <article class="metric">
+            <span>Summer pace</span>
+            <strong id="summer-days">0</strong>
+            <small>tracked prep days</small>
+          </article>
+        </div>
+
+        <div id="daily-checklist" class="checklist-grid"></div>
+
+        <div class="two-col">
+          <article class="panel-card">
+            <h3>Daily Counts</h3>
+            <div class="count-grid">
+              <label>
+                SQL problems
+                <input id="count-sql" type="number" min="0" step="1">
+              </label>
+              <label>
+                Python/ML drills
+                <input id="count-python" type="number" min="0" step="1">
+              </label>
+              <label>
+                Case/stats reps
+                <input id="count-cases" type="number" min="0" step="1">
+              </label>
+              <label>
+                Outreach messages
+                <input id="count-outreach" type="number" min="0" step="1">
+              </label>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <h3>Today Notes</h3>
+            <textarea id="day-notes" rows="7" placeholder="What did you solve? What felt weak? What should tomorrow start with?"></textarea>
+          </article>
+        </div>
+
+        <article class="panel-card full">
+          <div class="section-head compact-head">
+            <div>
+              <h3>Weekly Goal Targets</h3>
+              <p>Suggested baseline for DA > DS prep. Adjust only if your week gets unusually heavy.</p>
+            </div>
+          </div>
+          <div id="goal-progress" class="goal-grid"></div>
+        </article>
+      </section>
+
+      <section id="resources" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Resource Library</h2>
+            <p>Curated for your summer: practical, interview-aligned, and not bloated.</p>
+          </div>
+          <select id="resource-filter" aria-label="Filter resources">
+            <option value="All">All resources</option>
+            <option value="SQL">SQL</option>
+            <option value="Python/ML">Python/ML</option>
+            <option value="Stats/Cases">Stats/Cases</option>
+            <option value="Portfolio">Portfolio</option>
+            <option value="Mock/Interview">Mock/Interview</option>
+          </select>
+        </div>
+
+        <div class="resource-note">
+          <strong>Priority order:</strong> StrataScratch or DataLemur for interview-style SQL, Kaggle plus scikit-learn for Python/ML reps, Google ML Crash Course for concepts, and one flagship portfolio project to make the resume real.
+        </div>
+
+        <div id="resource-grid" class="resource-grid"></div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Summer Roadmap</h2>
+            <p>Simple 12-week structure. Finish this and you will be materially stronger by recruiting season.</p>
+          </div>
+        </div>
+
+        <div id="roadmap-grid" class="roadmap-grid"></div>
+
+        <article class="panel-card full">
+          <h3>Flagship Project</h3>
+          <p class="copy">
+            Build one project around customer targeting, conversion, churn, pricing, or product adoption. The goal is not a cute notebook; the goal is a business-ready analysis with SQL, Python, a model or experiment design, dashboard, and a one-page memo.
+          </p>
+          <div class="pill-row">
+            <span>SQL feature table</span>
+            <span>Python modeling notebook</span>
+            <span>Dashboard</span>
+            <span>Business memo</span>
+            <span>GitHub README</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="market" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Market Scan</h2>
+            <p>No manual application tracker for now. Use quick links and a weekly scan checklist.</p>
+          </div>
+        </div>
+
+        <div class="market-grid">
+          <article class="panel-card">
+            <h3>Role Searches</h3>
+            <div id="search-links" class="link-list"></div>
+          </article>
+          <article class="panel-card">
+            <h3>Weekly Scan Checklist</h3>
+            <div id="market-checklist" class="stacked-checks"></div>
+          </article>
+        </div>
+
+        <article class="panel-card full">
+          <h3>Target Roles</h3>
+          <div class="role-grid">
+            <div>
+              <strong>1. Data Analyst</strong>
+              <span>SQL, dashboards, metrics, experimentation, stakeholder communication.</span>
+            </div>
+            <div>
+              <strong>2. Data Scientist</strong>
+              <span>SQL, Python, stats, ML, product/business case thinking.</span>
+            </div>
+            <div>
+              <strong>3. ML Engineer</strong>
+              <span>Python, modeling, evaluation, deployment basics, data pipelines.</span>
+            </div>
+            <div>
+              <strong>4. Data Engineer</strong>
+              <span>SQL, Python, PySpark, pipelines, data modeling, cloud basics.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="data" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Backup And Move Devices</h2>
+            <p>Your progress is saved in this browser. Export it before switching laptops or browsers.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="panel-card">
+            <h3>Export Progress</h3>
+            <p class="copy">Download a JSON backup of checklist history, notes, counts, resource progress, and weekly scan checks.</p>
+            <button id="export-json" class="primary-button">Export JSON</button>
+          </article>
+          <article class="panel-card">
+            <h3>Import Progress</h3>
+            <p class="copy">Use this after opening the app on another laptop.</p>
+            <label class="secondary-button file-button">
+              Import JSON
+              <input id="import-json" type="file" accept="application/json,.json">
+            </label>
+          </article>
+        </div>
+
+        <article class="panel-card full">
+          <h3>Opening On Another Laptop</h3>
+          <p class="copy">
+            A file URL only works on this computer. For another laptop, use one of these: copy this folder, host it with GitHub Pages/Netlify for a permanent link, or run a local server and open the LAN address from the other laptop while both are on the same Wi-Fi.
+          </p>
+          <code id="local-file-link"></code>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
